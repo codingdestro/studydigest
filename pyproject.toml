@@ -3,6 +3,11 @@ name = "studydigest"
 version = "0.1.0"
 description = "StudyDigest monorepo"
 requires-python = ">=3.12"
+dependencies = [
+    "elevenlabs>=2.56.0",
+    "python-dotenv>=1.2.2",
+    "yt-dlp>=2026.7.4",
+]
 
 [tool.uv]
 workspace = { members = ["apps/backend", "packages/ai"] }
