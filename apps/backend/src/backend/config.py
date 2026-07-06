@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     # Database (optional, for later)
     database_url: str = ""
 
-    elevenlabs_api_key: str
+    elevenlabs_api_key: str = ""
 
 
 settings = Settings()
