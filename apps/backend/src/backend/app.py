@@ -1,7 +1,11 @@
 import asyncio
 from pathlib import Path
+from dotenv import load_dotenv
 
 from backend.utils import audio_splitter, downloader, transcriber, uid
+
+
+load_dotenv()
 
 
 async def main():
@@ -15,13 +19,10 @@ async def main():
     user_path.mkdir(parents=True, exist_ok=True)
 
     downloader.video_downloader(video_url, user_path)
-    audio_splitter.split_audio(user_path, 120)
+    audio_splitter.split_audio(user_path, 300)
 
     print("Audio extracted successfully!")
     await transcriber.transcribe(user_path)
-
-    # file_merge(user_path)
-    # llm.create_notes(user_path)
 
 
 if __name__ == "__main__":

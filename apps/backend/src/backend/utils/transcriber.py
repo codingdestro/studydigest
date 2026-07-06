@@ -18,9 +18,7 @@ def _transcribe_sync(user_path: Path, audio_file: Path) -> None:
     client = _get_client()
 
     with open(audio_file, "rb") as f:
-        transcription = client.speech_to_text.convert(
-            file=f, model_id="scribe_v2"
-        )
+        transcription = client.speech_to_text.convert(file=f, model_id="scribe_v2")
 
     text = getattr(transcription, "text", None)
     if not text:
@@ -43,10 +41,7 @@ async def transcribe(user_path: Path) -> None:
     if not files:
         raise TranscriptionError(f"No audio files found in {audio_dir}")
 
-    tasks = [
-        asyncio.to_thread(_transcribe_sync, user_path, af)
-        for af in files
-    ]
+    tasks = [asyncio.to_thread(_transcribe_sync, user_path, af) for af in files]
 
     results = await asyncio.gather(*tasks, return_exceptions=True)
     for r in results:
