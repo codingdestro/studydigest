@@ -1,5 +1,6 @@
 import asyncio
 from pathlib import Path
+from backend.llm import generate_topics
 from dotenv import load_dotenv
 
 from backend.utils import audio_splitter, downloader, transcriber, uid
@@ -10,7 +11,7 @@ load_dotenv()
 
 async def main():
     username = "codingdesto"
-    video_url = "https://www.youtube.com/watch?v=9JPnN1Z_iSY"
+    video_url = "https://www.youtube.com/watch?v=e9lnsKot_SQ"
 
     uuid, wid = uid.generate_id(username)
     print(f"UID -> {uuid} | WID -> {wid}")
@@ -23,6 +24,7 @@ async def main():
 
     print("Audio extracted successfully!")
     await transcriber.transcribe(user_path)
+    generate_topics(user_path)
 
 
 if __name__ == "__main__":
