@@ -1,0 +1,11 @@
+[project]
+name = "studydigest"
+version = "0.1.0"
+description = "StudyDigest monorepo"
+requires-python = ">=3.12"
+
+[tool.uv]
+workspace = { members = ["apps/backend", "packages/ai"] }
+
+[tool.uv.sources]
+ai = { workspace = true }

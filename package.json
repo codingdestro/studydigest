@@ -1,0 +1,25 @@
+{
+  "name": "studydigest",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "test": "turbo test",
+    "test:py": "uv run pytest apps/backend tests packages/ai tests -v",
+    "lint": "turbo lint",
+    "lint:py": "uv run ruff check apps/backend/src packages/ai/src",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:py": "uv run ruff format apps/backend/src packages/ai/src",
+    "clean": "turbo clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.0",
+    "turbo": "^2.4.0",
+    "typescript": "^5.7.0"
+  }
+}

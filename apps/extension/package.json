@@ -1,0 +1,20 @@
+{
+  "name": "extension",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "lint": "wxt lint",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .output .wxt"
+  },
+  "dependencies": {
+    "shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "wxt": "^0.19.0"
+  }
+}
